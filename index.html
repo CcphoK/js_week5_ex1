@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical Spell Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="magic-effects" id="magicEffects"></div>
+    
+    <!-- Create floating orbs in background -->
+    <div class="floating-orb" style="width: 200px; height: 200px; top: 10%; left: 5%;"></div>
+    <div class="floating-orb" style="width: 150px; height: 150px; top: 60%; right: 8%;"></div>
+    <div class="floating-orb" style="width: 120px; height: 120px; bottom: 15%; left: 15%;"></div>
+    
+    <div class="container">
+        <h1>Magical Spell Generator</h1>
+        
+        <div class="ingredients-section">
+            <h2>Spell Ingredients</h2>
+            <ul id="ingredientsList">
+                <li>Dragon Scale</li>
+                <li>Phoenix Feather</li>
+                <li>Unicorn Horn</li>
+            </ul>
+        </div>
+        
+        <div class="buttons">
+            <button id="generateButton">Generate Spell</button>
+            <button id="resetButton">Reset</button>
+        </div>
+        
+        <div id="spellArea" class="spell-area">
+            Your magical spell will appear here...
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0f0529 0%, #1a0c3d 50%, #0f0529 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    background-color: rgba(10, 5, 30, 0.85);
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 
+        0 0 30px rgba(138, 43, 226, 0.7),
+        0 0 60px rgba(0, 195, 255, 0.4),
+        inset 0 0 20px rgba(138, 43, 226, 0.3);
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    border: 2px solid #8a2be2;
+    position: relative;
+    z-index: 1;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #8a2be2, #00c3ff, #8a2be2);
+    z-index: -1;
+    animation: borderGlow 3s linear infinite;
+}
+
+@keyframes borderGlow {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+h1 {
+    color: #fff;
+    text-shadow: 
+        0 0 10px #8a2be2,
+        0 0 20px #8a2be2,
+        0 0 30px #00c3ff,
+        0 0 40px #00c3ff;
+    margin-bottom: 30px;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.ingredients-section {
+    margin: 30px 0;
+}
+
+h2 {
+    color: #00c3ff;
+    text-shadow: 0 0 10px #00c3ff;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+#ingredientsList {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+#ingredientsList li {
+    background: rgba(138, 43, 226, 0.2);
+    padding: 15px 25px;
+    border-radius: 30px;
+    border: 2px solid #8a2be2;
+    transition: all 0.4s;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 
+        0 0 15px rgba(138, 43, 226, 0.5),
+        inset 0 0 10px rgba(138, 43, 226, 0.2);
+    color: #e0c3ff;
+    text-shadow: 0 0 5px #8a2be2;
+    position: relative;
+    overflow: hidden;
+}
+
+#ingredientsList li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+#ingredientsList li:hover {
+    transform: translateY(-8px) scale(1.05);
+    background: rgba(138, 43, 226, 0.4);
+    box-shadow: 
+        0 0 25px rgba(138, 43, 226, 0.8),
+        0 0 40px rgba(0, 195, 255, 0.4),
+        inset 0 0 15px rgba(138, 43, 226, 0.3);
+    color: #fff;
+}
+
+#ingredientsList li:hover::before {
+    left: 100%;
+}
+
+.buttons {
+    margin: 40px 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: linear-gradient(to bottom, #8a2be2, #6a0dad);
+    color: #fff;
+    border: none;
+    padding: 16px 35px;
+    border-radius: 35px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.4s;
+    box-shadow: 
+        0 5px 20px rgba(0, 0, 0, 0.4),
+        0 0 15px rgba(138, 43, 226, 0.6);
+    min-width: 180px;
+    text-shadow: 0 0 5px rgba(0, 195, 255, 0.7);
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #00c3ff, #6a0dad);
+    opacity: 0;
+    transition: 0.4s;
+    z-index: -1;
+}
+
+button:hover {
+    transform: translateY(-7px);
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(138, 43, 226, 0.8),
+        0 0 40px rgba(0, 195, 255, 0.5);
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+}
+
+button:hover::before {
+    opacity: 1;
+}
+
+button:active {
+    transform: translateY(3px);
+}
+
+#resetButton {
+    background: linear-gradient(to bottom, #00c3ff, #0077ff);
+    box-shadow: 
+        0 5px 20px rgba(0, 0, 0, 0.4),
+        0 0 15px rgba(0, 195, 255, 0.6);
+}
+
+#resetButton::before {
+    background: linear-gradient(to bottom, #8a2be2, #0077ff);
+}
+
+.spell-area {
+    margin: 30px auto;
+    padding: 50px 30px;
+    border-radius: 20px;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    transition: all 0.6s;
+    box-shadow: 
+        inset 0 0 25px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(138, 43, 226, 0.5);
+    border: 2px dashed #8a2be2;
+    background: rgba(20, 10, 40, 0.7);
+    text-shadow: 0 0 5px rgba(0, 195, 255, 0.7);
+    position: relative;
+    overflow: hidden;
+}
+
+.spell-area::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: linear-gradient(45deg, #8a2be2, #00c3ff, #8a2be2);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s;
+    border-radius: 25px;
+}
+
+.spell-area.active::before {
+    opacity: 0.3;
+}
+
+.countdown {
+    font-size: 5rem;
+    animation: pulse 1s infinite, glow 1.5s infinite alternate;
+    color: #00c3ff;
+    text-shadow: 
+        0 0 10px #00c3ff,
+        0 0 20px #00c3ff,
+        0 0 30px #8a2be2;
+    font-weight: 900;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #00c3ff, 0 0 20px #00c3ff, 0 0 30px #8a2be2; }
+    to { text-shadow: 0 0 15px #00c3ff, 0 0 30px #00c3ff, 0 0 45px #8a2be2; }
+}
+
+.spell-text {
+    text-shadow: 0 0 10px currentColor;
+    animation: fadeIn 1.5s, textGlow 2s infinite alternate;
+    padding: 15px;
+    font-size: 2.2rem;
+    color: #e0c3ff;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px) scale(0.9);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes textGlow {
+    from { text-shadow: 0 0 10px currentColor, 0 0 20px currentColor; }
+    to { text-shadow: 0 0 15px currentColor, 0 0 30px currentColor, 0 0 40px #8a2be2; }
+}
+
+.magic-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.magic-particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #8a2be2;
+    box-shadow: 0 0 15px #8a2be2, 0 0 30px #00c3ff;
+    opacity: 0;
+}
+
+.floating-orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(138,43,226,0.8) 0%, rgba(138,43,226,0) 70%);
+    box-shadow: 0 0 50px rgba(138,43,226,0.7);
+    z-index: -1;
+    animation: float 10s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) translateX(0); }
+    100% { transform: translateY(25px) translateX(15px); }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-150px) rotate(360deg); }
+}
+
+@keyframes fadeOut {
+    0% { opacity: 0.9; }
+    100% { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 20px;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    #ingredientsList {
+        gap: 15px;
+    }
+    
+    #ingredientsList li {
+        padding: 12px 20px;
+        font-size: 1.1rem;
+    }
+    
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    button {
+        width: 100%;
+        max-width: 280px;
+        padding: 14px 25px;
+        font-size: 1.2rem;
+    }
+    
+    .spell-area {
+        padding: 40px 20px;
+        font-size: 1.5rem;
+        min-height: 180px;
+    }
+    
+    .spell-text {
+        font-size: 1.8rem;
+    }
+    
+    .countdown {
+        font-size: 4rem;
+    }
+}
